@@ -261,7 +261,7 @@ describe('Explore', (): void => {
       ...setup.world
         .entries()
         .map((tile: Tile) => tile.terrain().sourceClass()),
-      // The special resources the world was made with are saved on their squares.
+      // The features civ1-world places, such as special resources and Grassland's shields, are saved on their squares.
       ...game.terrainFeatures
         .entries()
         .map((feature: TerrainFeature) => feature.sourceClass())
