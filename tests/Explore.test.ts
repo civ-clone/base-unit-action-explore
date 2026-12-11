@@ -7,6 +7,7 @@ import ExploreStrategy from '@civ-clone/base-strategy-explore/Strategies/Unit/Ex
 import { ExploreNote } from '../lib/exploreUnit';
 import Exploring from '../Busy/Exploring';
 import Player from '@civ-clone/core-player/Player';
+import TerrainFeature from '@civ-clone/core-terrain-feature/TerrainFeature';
 import Tile from '@civ-clone/core-world/Tile';
 import TurnStart from '@civ-clone/core-player/Rules/TurnStart';
 import UnitOrder from '@civ-clone/base-strategy-ai/PlayerActions/UnitOrder';
@@ -257,7 +258,13 @@ describe('Explore', (): void => {
     registerClasses(game);
     game.classes.register(
       Warrior,
-      ...setup.world.entries().map((tile: Tile) => tile.terrain().sourceClass())
+      ...setup.world
+        .entries()
+        .map((tile: Tile) => tile.terrain().sourceClass()),
+      // The features civ1-world places, such as special resources and Grassland's shields, are saved on their squares.
+      ...game.terrainFeatures
+        .entries()
+        .map((feature: TerrainFeature) => feature.sourceClass())
     );
 
     const loaded = gameForLoad({
